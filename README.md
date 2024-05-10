@@ -14,9 +14,14 @@ Sensors
 
 Plugs and Socket Strips
 
+- Silvercrest Smart Plug with metering
+    _TZ3000_j1v25l17 / TS011F
+
 - SilverCrest Smart Plug, without metering
     _TZ3000_kdi2o9m6 / TS011F
     _TZ3000_plyvnuf5 / TS011F
+    _TZ3000_upjrsxh1 / TS011F
+    _TZ3000_wamqdr3f / TS011F
 
 - SilverCrest 3 Socket Power Strip
     _TZ3000_1obwwnmq / TS011F
@@ -28,6 +33,12 @@ Plugs and Socket Strips
     _TZ3000_pnzfdr9y / TS0101
 
 
+Remotes
+
+- Silvercrest 1 button Smart Remote Controller
+    _TZ3000_rco1yzb1 / TS004F
+
+
 Lights
 
 - Livarno Lux RGB Bulb E14
@@ -35,12 +46,14 @@ Lights
 
 - Livarno Lux RGB Bulb E27
     _TZ3000_dbou1ap4 / TS0505A
+    _TZ3000_qd7hej8u / TS0505B
 
 - Livarno Lux RGB LED Strip
     _TZ3000_riwp3k79 / TS0505A
 
 - Livarno Lux RGB Spot GU10
     _TZ3000_kdpxju99 / TS0505A
+    _TZ3000_quqaeew6 / TS0505A
 
 - Livarno Lux RGB Spot GardenLight
    _TZ3000_h1jnz6l8 / TS0505A
@@ -56,12 +69,24 @@ Lights
 
 - Livarno Lux Mood Light
     _TZ3000_9cpuaca6 / TS0505A
+    _TZ3210_r0xgkft5 / TS0505A
 
 - Livarno Lux Light Bar
     _TZ3000_gek6snaj / TS0505A
+    _TZ3210_iystcadi / TS0505B
 
 - Melinera Christmas Lights
     _TZE200_s8gkrkxk / TS0601
+
+- Livarno Lux RGB Ceiling LED Light
+    _TZ3210_x13bu7za / TS0505B
+
+- Livarno Lux Atmosphere Floor LED Light
+    _TZ3000_8uaoilu9 / TS0502A
+
+- Livarno Lux Smart LED Wall Light
+    _TZ3000_utagpnzs / TS0505A
+    _TZ3000_5bsf8vaj / TS0505A
 
 
 ## Christmas Lights

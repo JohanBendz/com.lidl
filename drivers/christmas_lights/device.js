@@ -28,7 +28,7 @@ class christmas_lights extends TuyaSpecificClusterDevice {
                     return this.setColor({});
                 case 'white':
                     // Update light_saturation such that color in App is white
-                    await this.setCapabilityValue('light_saturation',0);
+                    await this.setCapabilityValue('light_saturation',0).catch(this.error);
                     return this.setWhiteDim({});
                 case 'effect':
                     return this.writeString(6,'0e32ff0000fe7023ffc836d4ff421efe4312d3fc004ef9e80ff9');
@@ -51,10 +51,16 @@ class christmas_lights extends TuyaSpecificClusterDevice {
         // Handler for color
         this.registerMultipleCapabilityListener(['light_hue','light_saturation'],(values,options) => {
             // When choosing a color, actually switch to color mode
-            this.setCapabilityValue('lidl_xmas_mode','color');
+            this.setCapabilityValue('lidl_xmas_mode','color').catch(this.error);
             // Then set the color based on newly selected value
             return this.setColor(values);
         },500);
+
+        // Enable reporting and correct handling of attributes
+        await zclNode.endpoints[1].clusters.basic.readAttributes('manufacturerName', 'zclVersion', 'appVersion', 'modelId', 'powerSource', 'attributeReportingStatus')
+        .catch(err => {
+            this.error('Error when reading device attributes ', err);
+        });
 
     }
 
@@ -92,7 +98,7 @@ class christmas_lights extends TuyaSpecificClusterDevice {
     async StartEffect(args) {
         // Switch to effect mode
         await this.writeEnum(2,2);
-        this.setCapabilityValue('lidl_xmas_mode', 'effect');
+        this.setCapabilityValue('lidl_xmas_mode', 'effect').catch(this.error);
         let es = this.effectMap[args.effect_name];
         const speed = String(args.effect_speed);
         if (speed.length == 1) es += '0';

@@ -1,18 +1,25 @@
 'use strict';
 
 const { ZigBeeDevice } = require('homey-zigbeedriver');
-const { CLUSTER } = require('zigbee-clusters');
+const { debug, CLUSTER } = require('zigbee-clusters');
 
 class socket_power_strip extends ZigBeeDevice {
 		
 	async onNodeInit({zclNode}) {
 
-        const { subDeviceId } = this.getData();
-        this.log("Device data: ", subDeviceId);
+		this.printNode();
 
-        this.registerCapability('onoff', CLUSTER.ON_OFF, {
-            endpoint: subDeviceId === 'socket2' ? 2 : subDeviceId === 'socket3' ? 3 : 1,
-        });
+    const { subDeviceId } = this.getData();
+    this.log("Device data: ", subDeviceId);
+
+    this.registerCapability('onoff', CLUSTER.ON_OFF, {
+        endpoint: subDeviceId === 'socket2' ? 2 : subDeviceId === 'socket3' ? 3 : 1,
+    });
+
+		await zclNode.endpoints[1].clusters.basic.readAttributes('manufacturerName', 'zclVersion', 'appVersion', 'modelId', 'powerSource', 'attributeReportingStatus')
+		.catch(err => {
+			this.error('Error when reading device attributes ', err);
+		});
 
   }
 

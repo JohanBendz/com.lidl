@@ -12,10 +12,12 @@
     },
     "zigbee": {
       "manufacturerName": [
-        "_TZ3000_dbou1ap4"
+        "_TZ3000_dbou1ap4",
+        "_TZ3000_qd7hej8u"
       ],
       "productId": [
-        "TS0505A"
+        "TS0505A",
+        "TS0505B"
       ],
       "endpoints": {
         "1": {
