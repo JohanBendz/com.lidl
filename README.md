@@ -28,6 +28,7 @@ Plugs and Socket Strips
     _TZ3000_vzopcetz / TS011F
     _TZ3000_4uf3d0ax / TS011F
     _TZ3000_wzauvbcs / TS011F
+    _TZ3000_vmpbygs5 / TS011F
 
 - Silvercrest Outdoor Plug, without metering
     _TZ3000_pnzfdr9y / TS0101
