@@ -1,6 +1,6 @@
 {
   "name": "com.lidl",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "Adds support for Lidl Zigbee devices to Homey",
   "main": "app.js",
   "keywords": [

@@ -4,7 +4,7 @@
     "en": "Silvercrest Smart Plug with metering"
   },
   "class": "socket",
-  "platforms": ["local"],
+  "platforms": ["local", "cloud"],
   "connectivity": ["zigbee"],
   "capabilities": [
     "onoff",

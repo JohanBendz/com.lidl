@@ -31,5 +31,8 @@
   },
   "0.2.3": {
     "en": "Added support for a number of devices"
+  },
+  "0.2.4": {
+    "en": "Fix for Smart Switch with metering"
   }
 }

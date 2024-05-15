@@ -4,7 +4,7 @@
       "en": "Silvercrest 1 button Smart Remote Controller"
     },
     "class": "remote",
-    "platforms": ["local"],
+    "platforms": ["local", "cloud"],
     "connectivity": ["zigbee"],
     "capabilities": [ ],
     "images": {
