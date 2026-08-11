@@ -1,7 +1,7 @@
 'use strict';
 
 const { ZigBeeDevice } = require('homey-zigbeedriver');
-const { CLUSTER, Cluster, ZCLDataTypes} = require('zigbee-clusters');
+const { CLUSTER, Cluster } = require('zigbee-clusters');
 const TuyaOnOffCluster = require('../../lib/TuyaOnOffCluster');
 
 Cluster.addCluster(TuyaOnOffCluster);
@@ -62,8 +62,8 @@ class smartplug extends ZigBeeDevice {
       this.log("Relay Status supported by device");
 
       await this.setSettings({
-        relay_status : ZCLDataTypes.enum8RelayStatus.args[0][relayStatus.relayStatus].toString(),
-        indicator_mode: ZCLDataTypes.enum8IndicatorMode.args[0][indicatorMode.indicatorMode].toString(),
+        relay_status : relayStatus.relayStatus.toString(),
+        indicator_mode: indicatorMode.indicatorMode.toString(),
         child_lock: childLock.childLock ? "1" : "0",
       });
     } catch (error) {
