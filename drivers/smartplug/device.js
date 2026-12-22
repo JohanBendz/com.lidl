@@ -10,8 +10,6 @@ class smartplug extends ZigBeeDevice {
 
   async onNodeInit({zclNode}) {
 
-    this.printNode();
-
     this.meteringOffset = this.getSetting('metering_offset');
     this.measureOffset = this.getSetting('measure_offset') * 100;
     this.minReportPower= this.getSetting('minReportPower') * 1000;
@@ -54,21 +52,16 @@ class smartplug extends ZigBeeDevice {
       this.log("Metering Factor: ", this.meteringFactor);
     } */
  
-    try {
-      const relayStatus = await this.zclNode.endpoints[1].clusters.onOff.readAttributes('relayStatus');
-      const childLock = await this.zclNode.endpoints[1].clusters.onOff.readAttributes('childLock');
-      const indicatorMode = await this.zclNode.endpoints[1].clusters.onOff.readAttributes('indicatorMode');
-
-      this.log("Relay Status supported by device");
-
-      await this.setSettings({
-        relay_status : ZCLDataTypes.enum8RelayStatus.args[0][relayStatus.relayStatus].toString(),
-        indicator_mode: ZCLDataTypes.enum8IndicatorMode.args[0][indicatorMode.indicatorMode].toString(),
-        child_lock: childLock.childLock ? "1" : "0",
-      });
-    } catch (error) {
-      this.log("This device does not support Relay Control", error);
-    }
+    // Read each setting separately, a plug may support only some of them
+    await this.syncTuyaSetting('relayStatus', value => ({
+      relay_status: ZCLDataTypes.enum8RelayStatus.args[0][value].toString(),
+    }));
+    await this.syncTuyaSetting('indicatorMode', value => ({
+      indicator_mode: ZCLDataTypes.enum8IndicatorMode.args[0][value].toString(),
+    }));
+    await this.syncTuyaSetting('childLock', value => ({
+      child_lock: value ? '1' : '0',
+    }));
 
     // meter_power
     this.registerCapability('meter_power', CLUSTER.METERING, {
@@ -116,6 +109,16 @@ class smartplug extends ZigBeeDevice {
         this.error('Error when reading device attributes ', err);
     });
 
+  }
+
+  async syncTuyaSetting(attribute, toSettings) {
+    try {
+      const { [attribute]: value } = await this.zclNode.endpoints[1].clusters.onOff.readAttributes(attribute);
+      if (value === undefined) return;
+      await this.setSettings(toSettings(value));
+    } catch (error) {
+      this.log(`Could not sync ${attribute}`, error.message);
+    }
   }
 
   onReset () {

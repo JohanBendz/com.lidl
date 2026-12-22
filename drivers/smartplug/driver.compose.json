@@ -24,7 +24,10 @@
   },
   "zigbee": {
     "manufacturerName": [
-      "_TZ3000_j1v25l17"
+      "_TZ3000_j1v25l17",
+      "_TZ3000_ynmowqk2",
+      "_TZ3000_3uimvkn6",
+      "_TZ3000_nkcobies"
     ],
     "productId": [
       "TS011F"

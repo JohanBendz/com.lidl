@@ -3,7 +3,7 @@
   "name": {
     "en": "Livarno Lux Atmosphere Floor LED Light"
   },
-  "$extends": ["light_color_ambiance"],
+  "$extends": ["light_white_ambiance"],
   "energy": {
     "approximation": {
       "usageOn": 12.5,

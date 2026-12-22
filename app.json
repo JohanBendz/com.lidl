@@ -1,7 +1,7 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "com.lidl",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "compatibility": ">=5.0.0",
   "platforms": [
     "local",
@@ -280,6 +280,22 @@
     ],
     "triggers": [
       {
+        "id": "doorbell_button_pressed",
+        "title": {
+          "en": "Doorbell was pressed"
+        },
+        "titleFormatted": {
+          "en": "Doorbell was pressed"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=doorbell_button"
+          }
+        ]
+      },
+      {
         "id": "smart_remote_1_button",
         "title": {
           "en": "Button Action"
@@ -378,6 +394,63 @@
       }
     },
     {
+      "id": "doorbell_button",
+      "name": {
+        "en": "Silvercrest Doorbell Button"
+      },
+      "class": "remote",
+      "platforms": [
+        "local",
+        "cloud"
+      ],
+      "connectivity": [
+        "zigbee"
+      ],
+      "capabilities": [
+        "measure_battery",
+        "alarm_tamper"
+      ],
+      "energy": {
+        "batteries": [
+          "CR2450"
+        ]
+      },
+      "images": {
+        "large": "/drivers/doorbell_button/assets/images/large.png",
+        "small": "/drivers/doorbell_button/assets/images/small.png"
+      },
+      "zigbee": {
+        "manufacturerName": [
+          "_TZ1800_ladpngdx"
+        ],
+        "productId": [
+          "TS0211"
+        ],
+        "endpoints": {
+          "1": {
+            "clusters": [
+              0,
+              1,
+              3,
+              1280,
+              2821
+            ],
+            "bindings": [
+              1,
+              1280
+            ]
+          }
+        },
+        "learnmode": {
+          "image": "/drivers/doorbell_button/assets/icon.svg",
+          "instruction": {
+            "en": "Press the reset button on the back three times within two seconds until the blue LED starts flashing rapidly."
+          }
+        }
+      },
+      "settings": []
+    },
+    {
       "class": "socket",
       "platforms": [
         "local",
@@ -399,7 +472,8 @@
       },
       "zigbee": {
         "manufacturerName": [
-          "_TZ3000_pnzfdr9y"
+          "_TZ3000_pnzfdr9y",
+          "_TZ3000_br3laukf"
         ],
         "productId": [
           "TS0101"
@@ -585,7 +659,8 @@
       "zigbee": {
         "manufacturerName": [
           "_TZ3000_dbou1ap4",
-          "_TZ3000_qd7hej8u"
+          "_TZ3000_qd7hej8u",
+          "_TZ3000_q50zhdsc"
         ],
         "productId": [
           "TS0505A",
@@ -700,10 +775,7 @@
       "capabilities": [
         "onoff",
         "dim",
-        "light_hue",
-        "light_saturation",
-        "light_temperature",
-        "light_mode"
+        "light_temperature"
       ],
       "capabilitiesOptions": {
         "onoff": {
@@ -942,7 +1014,8 @@
           "_TZ3210_r0xgkft5"
         ],
         "productId": [
-          "TS0505A"
+          "TS0505A",
+          "TS0505B"
         ],
         "endpoints": {
           "1": {
@@ -1013,7 +1086,8 @@
           "_TZ3000_quqaeew6"
         ],
         "productId": [
-          "TS0505A"
+          "TS0505A",
+          "TS0505B"
         ],
         "endpoints": {
           "1": {
@@ -1345,7 +1419,9 @@
       "connectivity": [
         "zigbee"
       ],
-      "capabilities": [],
+      "capabilities": [
+        "measure_battery"
+      ],
       "images": {
         "large": "/drivers/smart_remote_1_button/assets/images/large.png",
         "small": "/drivers/smart_remote_1_button/assets/images/small.png"
@@ -1374,6 +1450,7 @@
               57345
             ],
             "bindings": [
+              1,
               6
             ]
           }
@@ -1418,7 +1495,10 @@
       },
       "zigbee": {
         "manufacturerName": [
-          "_TZ3000_j1v25l17"
+          "_TZ3000_j1v25l17",
+          "_TZ3000_ynmowqk2",
+          "_TZ3000_3uimvkn6",
+          "_TZ3000_nkcobies"
         ],
         "productId": [
           "TS011F"
