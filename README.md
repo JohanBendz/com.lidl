@@ -16,6 +16,9 @@ Plugs and Socket Strips
 
 - Silvercrest Smart Plug with metering
     _TZ3000_j1v25l17 / TS011F
+    _TZ3000_ynmowqk2 / TS011F
+    _TZ3000_3uimvkn6 / TS011F
+    _TZ3000_nkcobies / TS011F
 
 - SilverCrest Smart Plug, without metering
     _TZ3000_kdi2o9m6 / TS011F
@@ -32,12 +35,16 @@ Plugs and Socket Strips
 
 - Silvercrest Outdoor Plug, without metering
     _TZ3000_pnzfdr9y / TS0101
+    _TZ3000_br3laukf / TS0101
 
 
 Remotes
 
 - Silvercrest 1 button Smart Remote Controller
     _TZ3000_rco1yzb1 / TS004F
+
+- Silvercrest Doorbell Button
+    _TZ1800_ladpngdx / TS0211
 
 
 Lights
@@ -48,13 +55,14 @@ Lights
 - Livarno Lux RGB Bulb E27
     _TZ3000_dbou1ap4 / TS0505A
     _TZ3000_qd7hej8u / TS0505B
+    _TZ3000_q50zhdsc / TS0505B
 
 - Livarno Lux RGB LED Strip
     _TZ3000_riwp3k79 / TS0505A
 
 - Livarno Lux RGB Spot GU10
     _TZ3000_kdpxju99 / TS0505A
-    _TZ3000_quqaeew6 / TS0505A
+    _TZ3000_quqaeew6 / TS0505B
 
 - Livarno Lux RGB Spot GardenLight
    _TZ3000_h1jnz6l8 / TS0505A
@@ -70,7 +78,7 @@ Lights
 
 - Livarno Lux Mood Light
     _TZ3000_9cpuaca6 / TS0505A
-    _TZ3210_r0xgkft5 / TS0505A
+    _TZ3210_r0xgkft5 / TS0505B
 
 - Livarno Lux Light Bar
     _TZ3000_gek6snaj / TS0505A

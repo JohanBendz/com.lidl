@@ -7,8 +7,6 @@ class socket_power_strip extends ZigBeeDevice {
 		
 	async onNodeInit({zclNode}) {
 
-		this.printNode();
-
     const { subDeviceId } = this.getData();
     this.log("Device data: ", subDeviceId);
 

@@ -1,6 +1,6 @@
 {
   "id": "com.lidl",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "compatibility": ">=5.0.0",
   "platforms": ["local", "cloud"],
   "sdk": 3,

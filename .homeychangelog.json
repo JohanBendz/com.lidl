@@ -37,5 +37,8 @@
   },
   "0.2.5": {
     "en": "Added the id for a new version of the power strip"
+  },
+  "0.2.6": {
+    "en": "Added the Silvercrest doorbell and more versions of already supported plugs and lights. Fixed the smart button triggering a wrong number of times and added its battery level. Fixed reversed and limited white temperature on newer lights."
   }
 }
